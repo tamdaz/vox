@@ -33,11 +33,7 @@ class Vox::ConversationController < ATH::Controller
 
   @[ARTA::Delete("/delete/{id}", name: "app_conversations_delete")]
   def delete(id : Int32) : ATH::View(Hash(Symbol, String | Int32))
-    conversation = @em.repository(Vox::Entities::Conversation).find(id)
-
-    unless conversation
-      raise AHK::Exception::NotFound.new "Conversation not found"
-    end
+    conversation = @em.repository(Vox::Entities::Conversation).find!(id)
 
     @em.remove conversation
     @em.flush
@@ -46,16 +42,14 @@ class Vox::ConversationController < ATH::Controller
       :code    => 200,
       :message => "Conversation successfully deleted",
     }, :ok)
+  rescue Athena::ORM::Exception::EntityNotFound
+    raise AHK::Exception::NotFound.new "Conversation not found"
   end
 
   @[ARTA::Get("/{id}", name: "app_conversations_show")]
   def show(id : Int32) : Array(Vox::Entities::Message)
-    conversation = @em.repository(Vox::Entities::Conversation).find(id)
+    conversation = @em.repository(Vox::Entities::Conversation).find!(id)
     current_user = @token_storage.token.try(&.user).as(Vox::Entities::User)
-
-    unless conversation
-      raise AHK::Exception::NotFound.new "Conversation not found"
-    end
 
     # TODO: use a voter instead.
     unless conversation.users.includes?(current_user)
@@ -63,16 +57,14 @@ class Vox::ConversationController < ATH::Controller
     end
 
     conversation.messages.to_a
+  rescue Athena::ORM::Exception::EntityNotFound
+    raise AHK::Exception::NotFound.new "Conversation not found"
   end
 
   @[ARTA::Post("/{id}/send", name: "app_conversations_send")]
   def send(id : Int32, @[ATHA::MapQueryParameter] msg : String) : ATH::View(Hash(Symbol, String | Int32))
-    conversation = @em.repository(Vox::Entities::Conversation).find(id)
+    conversation = @em.repository(Vox::Entities::Conversation).find!(id)
     current_user = @token_storage.token.try(&.user).as(Vox::Entities::User)
-
-    unless conversation
-      raise AHK::Exception::NotFound.new "Conversation not found"
-    end
 
     # TODO: use a voter instead.
     unless conversation.users.includes?(current_user)
@@ -91,5 +83,7 @@ class Vox::ConversationController < ATH::Controller
       :code    => 201,
       :message => "Message sent",
     }, :created)
+  rescue Athena::ORM::Exception::EntityNotFound
+    raise AHK::Exception::NotFound.new "Conversation not found"
   end
 end
