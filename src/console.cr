@@ -10,5 +10,6 @@ require "sqlite3"
 require "./config"
 require "./vox"
 require "./migrations/*"
+require "./commands/*"
 
 ACON::Application.new("Vox", Vox::VERSION, ADI.container).run

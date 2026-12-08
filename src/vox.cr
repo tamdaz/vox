@@ -1,5 +1,4 @@
 require "./controllers/**"
-require "./commands/**"
 require "./entities/**"
 require "./dtos/**"
 require "./security/**"
