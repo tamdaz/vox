@@ -55,7 +55,7 @@ shards:
 
   athena-security:
     git: https://github.com/athena-framework/security.git
-    version: 0.1.0+git.commit.bb0ec8e904def4151e2c90ebc96f62ed4493dbde
+    version: 0.1.0+git.commit.38bf619f3b21496d413b85d076c7a51b073149b3
 
   athena-serializer:
     git: https://github.com/athena-framework/serializer.git
@@ -64,6 +64,10 @@ shards:
   db:
     git: https://github.com/crystal-lang/crystal-db.git
     version: 0.15.0
+
+  faker:
+    git: https://github.com/askn/faker.git
+    version: 0.9.0
 
   sqlite3:
     git: https://github.com/crystal-lang/crystal-sqlite3.git

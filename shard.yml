@@ -34,6 +34,9 @@ dependencies:
   athena-serializer:
     github: athena-framework/serializer
     version: ~> 0.4.0
+  faker:
+    github: askn/faker
+    version: ~> 0.9.0
 
 crystal: ">= 1.22.2"
 
